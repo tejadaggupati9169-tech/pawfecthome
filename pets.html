@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet the pets waiting for a loving home at PetBloom.">
+  <title>Meet the pets — PetBloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg site-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand" href="index.html"><span class="brand-mark"><i class="bi bi-heart-fill"></i><i class="bi bi-paw-fill"></i></span>PetBloom<span class="brand-period">.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav mx-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item dropdown"><a class="nav-link dropdown-toggle active" aria-current="page" href="pets.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Adopt Pets</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="pets.html">Meet all pets</a></li><li><a class="dropdown-item" href="pets.html?category=Dog">Dogs</a></li><li><a class="dropdown-item" href="pets.html?category=Cat">Cats</a></li><li><a class="dropdown-item" href="adoption.html">Apply to adopt</a></li><li><a class="dropdown-item" href="adoption.html#trackApplication">Track an application</a></li></ul></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions d-flex align-items-center gap-2">
+          <a class="nav-login" href="login.html" aria-label="Log in"><i class="bi bi-person-circle"></i><span>Log in</span></a>
+          <a class="btn btn-primary-green nav-cta" href="#petList">Adopt now <i class="bi bi-arrow-up-right ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-hero pets-page-hero">
+      <div class="container">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Friends with big hearts</span>
+        <h1>Meet the pets.<br><span class="text-green">Find your person.</span></h1>
+        <p>Every profile is a little promise of joy. Browse all of our lovely companions and find the friend who feels right at home.</p>
+      </div>
+      <span class="page-hero-doodle" aria-hidden="true"><i class="bi bi-heart-fill"></i>♡</span>
+    </section>
+
+    <section class="section-pad pets-listing" aria-label="Available pets">
+      <div class="container">
+        <div class="pet-toolbar">
+          <div class="filter-buttons" aria-label="Filter pets by category">
+            <button class="filter-btn active" type="button" data-category="All" aria-pressed="true">All <span>14</span></button>
+            <button class="filter-btn" type="button" data-category="Dog" aria-pressed="false">Dogs <span>04</span></button>
+            <button class="filter-btn" type="button" data-category="Cat" aria-pressed="false">Cats <span>03</span></button>
+            <button class="filter-btn" type="button" data-category="Rabbit" aria-pressed="false">Rabbits <span>01</span></button>
+            <button class="filter-btn" type="button" data-category="Parrot" aria-pressed="false">Parrots <span>03</span></button>
+            <button class="filter-btn" type="button" data-category="Fish" aria-pressed="false">Fish <span>03</span></button>
+          </div>
+          <div class="pet-list-controls">
+            <div class="search-wrap">
+              <i class="bi bi-search"></i>
+              <label class="visually-hidden" for="petSearch">Search pets by name</label>
+              <input class="form-control" id="petSearch" type="search" placeholder="Search by name">
+            </div>
+            <div class="sort-wrap">
+              <i class="bi bi-sort-down"></i>
+              <label class="visually-hidden" for="petSort">Sort pets</label>
+              <select class="form-select" id="petSort">
+                <option value="name">Sort: Name</option>
+                <option value="price-low">Price: Low to high</option>
+                <option value="price-high">Price: High to low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="pet-results-meta">
+          <span>Available companions</span>
+          <span id="petResultCount" aria-live="polite">Loading pets...</span>
+        </div>
+
+        <div class="pets-listing-grid">
+          <div class="row g-4 pet-grid" id="petList"></div>
+          <div class="empty-state d-none" id="emptyState">
+            <span><i class="bi bi-search-heart"></i></span>
+            <h2>No friends found</h2>
+            <p>Try another name or clear your filters.</p>
+            <button class="btn btn-primary-green" id="clearFilters" type="button">Clear filters</button>
+          </div>
+        </div>
+
+        <div class="adoption-note-box">
+          <i class="bi bi-heart-fill"></i>
+          <p>Not sure who might fit your home? <a href="contact.html">Ask our adoption team</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade pet-profile-modal" id="petDetailsModal" tabindex="-1" aria-labelledby="petDetailsTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h2 class="modal-title visually-hidden" id="petDetailsTitle">Pet details</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4 align-items-start">
+            <div class="col-md-6"><img loading="lazy" decoding="async" class="pet-profile-image" id="petDetailsImage" src="" alt=""></div>
+            <div class="col-md-6">
+              <span class="pet-profile-category pet-badge" id="petDetailsCategory"></span>
+              <h3 class="pet-profile-title" id="petDetailsTitleText"></h3>
+              <p class="pet-profile-description" id="petDetailsDescription"></p>
+              <div class="pet-profile-facts">
+                <div><small>Age</small><strong id="petDetailsAge"></strong></div>
+                <div><small>Adoption price</small><strong id="petDetailsPrice"></strong></div>
+              </div>
+              <div class="pet-profile-talent"><span><i class="bi bi-stars me-1"></i>Special talent</span><p id="petDetailsTalent"></p></div>
+              <div class="pet-profile-food"><span><i class="bi bi-basket me-1"></i>Favorite food</span><p id="petDetailsFood"></p></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep browsing</button>
+          <button type="button" class="btn btn-primary-green pet-profile-meet" id="petDetailsMeet"><span data-meet-label>Meet this pet</span><i class="bi bi-arrow-right ms-2"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-4 align-items-start">
+        <div class="col-lg-5"><a class="navbar-brand brand footer-brand" href="index.html"><span class="brand-mark"><i class="bi bi-heart-fill"></i><i class="bi bi-paw-fill"></i></span>PetBloom<span class="brand-period">.</span></a><p class="footer-tagline">Adopt love. Save a life.<br>A little more love in every home.</p><div class="social-links"><a href="https://www.facebook.com/" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="https://www.instagram.com/" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="https://www.youtube.com/" aria-label="YouTube"><i class="bi bi-youtube"></i></a><a href="https://www.twitter.com/" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a></div></div>
+        <div class="col-6 col-lg-2"><h3 class="footer-title">Explore</h3><a class="footer-link" href="pets.html">Meet the pets</a><a class="footer-link" href="about.html">Our story</a><a class="footer-link" href="contact.html">Get in touch</a></div>
+        <div class="col-6 col-lg-2"><h3 class="footer-title">Good to know</h3><a class="footer-link" href="pets.html?category=Dog">Dogs</a><a class="footer-link" href="pets.html?category=Cat">Cats</a><a class="footer-link" href="pets.html?category=Rabbit">Rabbits &amp; more</a></div>
+        <div class="col-lg-3"><div class="footer-note footer-contact"><i class="bi bi-geo-alt"></i><div><h3 class="footer-title">Say hello</h3><a class="footer-link" href="tel:+9118005550199">+91 1800 555 0199</a><a class="footer-link" href="mailto:hello@petbloom.org">hello@petbloom.org</a><span class="footer-address">Indiranagar, Bengaluru, India</span></div></div></div>
+      </div>
+      <div class="footer-bottom"><span>© <span data-year></span> PetBloom. Made with love (and a few paw prints).</span><span>For every pet, a place to bloom <i class="bi bi-heart-fill"></i></span></div>
+    </div>
+  </footer>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="adoptionToast" class="toast pet-toast" role="status" aria-live="polite" aria-atomic="true"><div class="d-flex"><div class="toast-body"><i class="bi bi-heart-fill me-2"></i><span data-toast-message>Thanks for opening your heart!</span></div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pets.js"></script>
+</body>
+</html>
